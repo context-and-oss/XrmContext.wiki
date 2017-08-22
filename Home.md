@@ -33,5 +33,5 @@ Click [here for more details](Functionality) on each of these points.
 Getting Started
 ---------------
 
-First see how to [generate the context](tool-usage.html), and afterwards check
-out what you can [use the generated code for](functionality.html).
+First see how to [generate the context](Tool-usage), and afterwards check
+out what you can [use the generated code for](Functionality).
