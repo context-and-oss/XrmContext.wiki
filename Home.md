@@ -25,7 +25,7 @@ Features include:
 * Simple deprecation of attributes/fields
 * DebuggerDisplay attributes on entities
 
-Click [here for more details](functionality.html) on each of these points.
+Click [here for more details](Functionality) on each of these points.
 
   [crmsvcutil]: https://msdn.microsoft.com/en-us/library/gg327844.aspx
 
