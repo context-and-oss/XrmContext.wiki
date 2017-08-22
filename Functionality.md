@@ -22,7 +22,7 @@ Entity- and solution-based filtering
 For CrmSvcUtil it was possible to write an extension that could [filter the generated code][crmsvcutil-filter].
 
 In XrmContext, this feature comes out-of-the-box for entities. When the code is run, you can specify which
-entities it should include with the `entities` argument (see [Usage](tool-usage.html)).
+entities it should include with the `entities` argument (see [Usage](Tool-usage)).
 
 To further help, you also have the option to automatically include all entities contained in given solutions 
 with the `solutions` argument.
