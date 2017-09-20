@@ -20,6 +20,7 @@ The arguments are similar to those given to the [CrmSvcUtil](https://msdn.micros
 | deprecatedprefix |  dp | Marks all attributes with the given prefix in their display name as deprecated. |
 | sdkversion |  sv | The version of `CrmSdk.CoreAssemblies` used by your library. Automatically finds the matching version from CRM if nothing is specified. |
 | intersect | is | Comma-separated list of named semicolon-separated lists of entity logical names that should be intersected. Example: `ICustomer:account;contact, IActivity: phonecall;email;task` |
+| onefile | of | Set to false to genereate one file per entity instead of one file for the entire context |
 
 You can also view this list of arguments using the "**/help**" argument.
 
