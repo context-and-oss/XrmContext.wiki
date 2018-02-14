@@ -4,7 +4,7 @@ XrmContext
 XrmContext generates early-bound .NET classes which represent the entity
 model of the given Dynamics CRM instance.
 
-XrmDefinitelyTyped can be [installed and updated via NuGet](https://nuget.org/packages/Delegate.XrmContext)
+XrmContext can be [installed and updated via NuGet](https://nuget.org/packages/Delegate.XrmContext)
 
 ```PM> Install-Package Delegate.XrmContext```
 
