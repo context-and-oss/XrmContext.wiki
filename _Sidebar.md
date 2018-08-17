@@ -1,7 +1,7 @@
 **Setup Instructions**
 
 * [Generate Context](Generate-Context)
-* [[Functionality]]
+* [Comparison with CrmSvcUtil](Functionality)
 
 **Contribute**
 
