@@ -1,6 +1,6 @@
 **Setup Instructions**
 
-* [Usage](Tool-usage)
+* [Generate Context](Tool-usage)
 * [[Functionality]]
 
 **Contribute**
