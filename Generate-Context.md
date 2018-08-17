@@ -1,5 +1,3 @@
-# Generate context
-
 The executable can be used from a command prompt, but also directly from code, if you want the generation of the context files to be a part of your workflow.
 
 ## Arguments
