@@ -10,6 +10,8 @@ The arguments are similar to those given to the [CrmSvcUtil](https://msdn.micros
 | password| p, pwd  |    CRM Password|
 | domain |  d, dmn | Domain to use for CRM |
 |ap  |   | Authentication Provider Type |
+| mfaAppId          |             | Azure Application Id
+| mfaReturnUrl      |             | Return URL of the Azure Application
 | out | o  | Output directory for the generated files. |
 |solutions  | ss  | Comma-separated list of solutions names. Generates code for the entities found in these solutions. |
 | entities | es  | Comma-separated list of logical names of the entities it should generate code for. This is additive with the entities gotten via the **solutions** argument. |
