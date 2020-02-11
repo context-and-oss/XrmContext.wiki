@@ -12,7 +12,8 @@ The arguments are similar to those given to the [CrmSvcUtil](https://msdn.micros
 |ap  |   | Authentication Provider Type |
 | mfaAppId          |             | Azure Application Id
 | mfaReturnUrl      |             | Return URL of the Azure Application
-| mfaClientSecret      |             | Azure Application Secret
+| mfaClientSecret   |             | Azure Application Secret
+| method            |             | Proxy, OAuth or ClientSecret
 | out | o  | Output directory for the generated files. |
 |solutions  | ss  | Comma-separated list of solutions names. Generates code for the entities found in these solutions. |
 | entities | es  | Comma-separated list of logical names of the entities it should generate code for. This is additive with the entities gotten via the **solutions** argument. |
