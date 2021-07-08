@@ -23,7 +23,8 @@ The arguments are similar to those given to the [CrmSvcUtil](https://msdn.micros
 | sdkversion |  sv | The version of `CrmSdk.CoreAssemblies` used by your library. Automatically finds the matching version from CRM if nothing is specified. |
 | intersect | is | Comma-separated list of named semicolon-separated lists of entity logical names that should be intersected. Example: `ICustomer:account;contact, IActivity: phonecall;email;task` |
 | onefile | of | Set to false to genereate one file per entity instead of one file for the entire context |
-| labelMappings| lm | Comma-separated list of mappings between unicodes and the mapped string. Example:`\u2714\uFE0F: checkmark, \u26D4\uFE0F: stopsign` |
+| labelMappings | lm | Comma-separated list of mappings between unicodes and the mapped string. Example:`\u2714\uFE0F: checkmark, \u26D4\uFE0F: stopsign` |
+| localizations | l | Comma seperated list of LCIDs to include as OptionSetMetadataAttribute the, default is to use UserLocalizedLabel. |
 
 You can also view this list of arguments using the "**/help**" argument.
 
