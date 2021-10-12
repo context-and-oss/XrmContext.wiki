@@ -1,5 +1,24 @@
 The executable can be used from a command prompt, but also directly from code, if you want the generation of the context files to be a part of your workflow.
 
+## Command prompt
+Example usage from a command prompt:
+```
+XrmContext.exe /url:http://<serverName>/<organizationName>/XRMServices/2011/Organization.svc  
+        /out:..\path\to\BusinessDomain /username:<username> /password:<password> /domain:<domainName>
+```
+
+## Simple Generation Example in F#
+It can also be run through code by referencing the executable and calling the `GetContext` function.
+```fsharp
+open Microsoft.Xrm.Sdk.Client
+open DG.XrmContext
+
+XrmContext.GenerateFromCrm(
+  "http://<serverName>/<organizationName>/XRMServices/2011/Organization.svc", 
+  "username", "password", 
+  out = @"..\path\to\BusinessDomain")
+```
+
 ## Arguments
 The arguments are similar to those given to the [CrmSvcUtil](https://msdn.microsoft.com/en-us/library/gg327844.aspx) tool, but with a few additions. Here is the full list of arguments:
 
@@ -33,22 +52,3 @@ If no arguments are given to the executable, it will check if there is an config
 
 If you want to generate a dummy configuration file to use for arguments, you can use the "**/genconfig**" argument.
 If you want to use a mix of the arguments from the configuration file and arguments passed to the executable, you can specify the "**/useconfig**" argument in the command-line.
-
-## Command prompt
-Example usage from a command prompt:
-```
-XrmContext.exe /url:http://<serverName>/<organizationName>/XRMServices/2011/Organization.svc  
-        /out:..\path\to\BusinessDomain /username:<username> /password:<password> /domain:<domainName>
-```
-
-## Simple Generation Example in F#
-It can also be run through code by referencing the executable and calling the `GetContext` function.
-```fsharp
-open Microsoft.Xrm.Sdk.Client
-open DG.XrmContext
-
-XrmContext.GenerateFromCrm(
-  "http://<serverName>/<organizationName>/XRMServices/2011/Organization.svc", 
-  "username", "password", 
-  out = @"..\path\to\BusinessDomain")
-```
