@@ -2,7 +2,7 @@
 
 * [Generate Context](Generate-Context)
 * [Comparison with CrmSvcUtil](Functionality)
-* [Fixing breaking change in 2.X](breaking-change-2.X)
+* [Fixing breaking change in 2.X](breaking-change-in-2.X)
 
 **Contribute**
 
