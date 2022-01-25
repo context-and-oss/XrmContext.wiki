@@ -119,5 +119,5 @@ The AddHttpClient is necessary as it is used by the `DotNetDevOps.Extensions.Pow
 |DataverseClientSecret|Secret for the service principal|
 |TenantId| The Azure AD tenant Id|
 
-Now you would using normal constructor injection ask for an `IOrganizationService` references and you will be able to create a strongly typed XrmContext `using var ctx = new DataverseContext(orgService);` where ever you need it. 
+Now you can use normal constructor injection by asking for an `IOrganizationService` references and you will be able to create a strongly typed XrmContext `using var ctx = new DataverseContext(orgService);` where ever you need it. 
 
