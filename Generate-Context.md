@@ -22,17 +22,23 @@ XrmContext.GenerateFromCrm(
 ## Arguments
 The arguments are similar to those given to the [CrmSvcUtil](https://msdn.microsoft.com/en-us/library/gg327844.aspx) tool, but with a few additions. Here is the full list of arguments:
 
+### Connection args
 | Argument      | Shorthand | Description  |
 | ------------- |:---------:| ------------|
-| url           |           | URL to the Organization.svc|
-| username      | u, usr|   CRM Username|
-| password| p, pwd  |    CRM Password|
-| domain |  d, dmn | Domain to use for CRM |
-|ap  |   | Authentication Provider Type |
-| mfaAppId          |             | Azure Application Id
-| mfaReturnUrl      |             | Return URL of the Azure Application
-| mfaClientSecret   |             | Azure Application Secret
-| method            |             | Proxy, OAuth or ClientSecret
+| url               |           | URL to the Organization.svc |
+| username          | u, usr    | CRM Username |
+| password          | p, pwd    | CRM Password |
+| domain            |  d, dmn   | Domain to use for CRM |
+| ap                |           | Authentication Provider Type |
+| mfaAppId          |           | Azure Application Id |
+| mfaReturnUrl      |           | Return URL of the Azure Application |
+| mfaClientSecret   |           | Azure Application Secret |
+| method            |           | OAuth, ClientSecret, ConnectionString or Proxy (Deprecated) |
+| connectionString  |           | Connection String used for authentication |
+
+### Generation arguments
+| Argument      | Shorthand | Description  |
+| ------------- |:---------:| ------------|
 | out | o  | Output directory for the generated files. |
 |solutions  | ss  | Comma-separated list of solutions names. Generates code for the entities found in these solutions. |
 | entities | es  | Comma-separated list of logical names of the entities it should generate code for. This is additive with the entities gotten via the **solutions** argument. |
@@ -44,6 +50,14 @@ The arguments are similar to those given to the [CrmSvcUtil](https://msdn.micros
 | onefile | of | Set to false to genereate one file per entity instead of one file for the entire context |
 | labelMappings | lm | Comma-separated list of mappings between unicodes and the mapped string. Example:`\u2714\uFE0F: checkmark, \u26D4\uFE0F: stopsign` |
 | localizations | l | Comma seperated list of LCIDs to include as OptionSetMetadataAttribute the, default is to use UserLocalizedLabel. |
+
+### Special arguments
+| Argument      | Shorthand | Description  |
+| ------------- |:---------:| ------------|
+| save | | Flag to indicate to retrieve the metadata and store it in a file. |
+| load | | Flag to indicate to load the metadata from a local file instead of contacting CRM. |
+| genconfig | gc | Flag to indicate a dummy configuration file should be generated |
+| useconfig | uc | Flag to indicate tyhat it should use the fiven configuration along with command-line arguments |
 
 You can also view this list of arguments using the "**/help**" argument.
 
