@@ -57,7 +57,6 @@ The arguments are similar to those given to the [CrmSvcUtil](https://msdn.micros
 | save | | Flag to indicate to retrieve the metadata and store it in a file. |
 | load | | Flag to indicate to load the metadata from a local file instead of contacting CRM. |
 | genconfig | gc | Flag to indicate a dummy configuration file should be generated |
-| useconfig | uc | Flag to indicate tyhat it should use the fiven configuration along with command-line arguments |
 
 You can also view this list of arguments using the "**/help**" argument.
 
