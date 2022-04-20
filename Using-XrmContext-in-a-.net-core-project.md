@@ -29,9 +29,11 @@ This setup is not designed for allowing the build server to regenerate the XrmCo
   
     <PropertyGroup>
       <GenerateDataverseContext>true</GenerateDataverseContext>
-      <DataverseApplicationId>A_CLIENT_ID_REGISTERED_ON_THE_TENANT</DataverseApplicationId>
+      <DataverseApplicationId></DataverseApplicationId>
       <DataverseAuthRedirectUri>https://login.microsoftonline.com/common/oauth2/nativeclient</DataverseAuthRedirectUri>
-      <DataverseAuthType>OnlineFederation</DataverseAuthType>
+      <DataverseAuthType>OAuth</DataverseAuthType>
+      <DataverseClientId>A_CLIENT_ID_REGISTERED_ON_THE_TENANT</DataverseClientId>
+      <DataverseAppReturnUri>A_RETURN_URL_REGISTED_ON_CLIENT_ID_APPLICATION</DataverseAppReturnUri>
       <DataverseEntitiesToExport>SPECIFIC_ENTITIES_NOT_IN_SOLUTION</DataverseEntitiesToExport>
       <DataverseSolutionsToExport>YOUR-SOLUTIONNAME</DataverseSolutionsToExport>
       <DataverseEnvironment>https://YOUR-DATAVERSE-ENVIRONMENT.crm4.dynamics.com/XRMServices/2011/Organization.svc</DataverseEnvironment>
@@ -43,7 +45,7 @@ This setup is not designed for allowing the build server to regenerate the XrmCo
       <DataverseLoginPrompt>Always</DataverseLoginPrompt>
       <DataverseLocalization>1033,1030</DataverseLocalization>
       <PkgDelegate_XrmContext>$(SolutionDir)/Lib/Delegate.XrmContext.2.0.2</PkgDelegate_XrmContext>
-      <DataverseGenerateCommand>$(PkgDelegate_XrmContext)/content/XrmContext/XrmContext.exe /username=$(DataverseUserName) /password=$(DataversePassword) /method=$(DataverseAuthType) /url=$(DataverseEnvironment) /out="$(MSBuildProjectDirectory)/$(DataverseContexOutput)" /entities=$(DataverseEntitiesToExport) /servicecontextname=DataverseContext /solutions="$(DataverseSolutionsToExport)" /namespace=Microsoft.PowerPlatform.Dataverse /deprecatedPrefix=ZZ /onefile=$(DataverseContextOneFile) /localizations=$(DataverseLocalization)</DataverseGenerateCommand>
+      <DataverseGenerateCommand>$(PkgDelegate_XrmContext)/content/XrmContext/XrmContext.exe /username=$(DataverseUserName) /password=$(DataversePassword) /method=$(DataverseAuthType) /mfaAppId=$(DataverseClientId) mfaReturnUrl=$(DataverseAppReturnUri) /url=$(DataverseEnvironment) /out="$(MSBuildProjectDirectory)/$(DataverseContexOutput)" /deprecatedPrefix=ZZ /entities=$(DataverseEntitiesToExport) /servicecontextname=DataverseContext /solutions="$(DataverseSolutionsToExport)" /namespace=Microsoft.PowerPlatform.Dataverse /onefile=$(DataverseContextOneFile) /localizations=$(DataverseLocalization)</DataverseGenerateCommand>
     </PropertyGroup>
 
   <ItemGroup>
@@ -83,6 +85,8 @@ Here's an explanation of the properties set in the csproj file.
 | DataversePassword | The login pass for XrmContext, here we use an real user account, and not a service principal. NEVER COMMIT the password to source control, regardless of whether you are using a user account or service principal.|
 |DataverseUserName| The email for the user |
 |DataverseTenantId| The azure ad tenant id |
+|DataverseClientId| Application registered in Azure ad that can be used for OAuth signin |
+|DataverseAppReturnUri| The previously registered application in Azure ad should have native login enabled and the return url configured should be provided here, format .e.g |
 |DataverseLoginPrompt| Unfortunately the prompt is not shown when run as part of msbuild, so you have to provide both username/password in the csproj file|
 |DataverseLocalization| If you want localizations of of the Enum properties, you can define here which locals to include|
 
