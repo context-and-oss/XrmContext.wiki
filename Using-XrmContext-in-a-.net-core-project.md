@@ -29,8 +29,6 @@ This setup is not designed for allowing the build server to regenerate the XrmCo
   
     <PropertyGroup>
       <GenerateDataverseContext>true</GenerateDataverseContext>
-      <DataverseApplicationId></DataverseApplicationId>
-      <DataverseAuthRedirectUri>https://login.microsoftonline.com/common/oauth2/nativeclient</DataverseAuthRedirectUri>
       <DataverseAuthType>OAuth</DataverseAuthType>
       <DataverseClientId>A_CLIENT_ID_REGISTERED_ON_THE_TENANT</DataverseClientId>
       <DataverseAppReturnUri>A_RETURN_URL_REGISTED_ON_CLIENT_ID_APPLICATION</DataverseAppReturnUri>
@@ -79,7 +77,6 @@ Here's an explanation of the properties set in the csproj file.
 |---|---|
 |TargetFramework:| You can set this to suit your needs, it can be netcoreapp3.1 or you can use net5.0 or net6.0. (The example here uses netcoreapp3.1 because it is used with that version of Azure Functions). |
 | LangVersion: |Again pick the language version that you are interested in using|
-| DataverseApplicationId | Should be the client ID of the azure ad application you have registered and probably is using for DevOps purposes for dataverse|
 | DataverseEntitiesToExport | Here you can specific entities to export that is not part of your solution, e.g. contacts could be here if you havent made any changes to it and thus it isn't part of your solution file|
 | DataverseEnvironment | The Uri for the dataverse environnment to export from |
 | DataversePassword | The login pass for XrmContext, here we use an real user account, and not a service principal. NEVER COMMIT the password to source control, regardless of whether you are using a user account or service principal.|
